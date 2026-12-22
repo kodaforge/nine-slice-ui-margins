@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9-Slice Game UI Margin Calculator &amp; Zero-Center Floor Reference</title>
+<meta name="description" content="Calculate 9-slice fixed border sums and minimum 1px-center control sizes for Godot 4 StyleBoxTexture, Unity Full Rect sprites, and CSS border-image.">
+<style>
+:root{--ink:#13292d;--muted:#4b6165;--bg:#f8faf9;--card:#fff;--line:#13292d22;--acc:#0f6a5c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 system-ui,-apple-system,sans-serif}
+main{max-width:920px;margin:0 auto;padding:36px 22px 64px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.03em;margin:10px 0 14px}
+h2{font-size:22px;margin:30px 0 10px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:15px;margin:14px 0}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{background:#eaf3f1}
+a{color:var(--acc);font-weight:600;text-underline-offset:3px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px}
+pre{background:#112327;color:#e7f6f4;padding:16px;border-radius:12px;overflow-x:auto}
+input,button{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--line)}
+button{background:var(--acc);color:#fff;border:none;font-weight:600;cursor:pointer}
+.hud{border:16px solid transparent;border-image:url(practice-frame.svg) 16 fill stretch;min-height:96px;color:#dffcff;display:grid;place-items:center;font-weight:700;background:#07192322}</style>
+</head><body><main>
+<span class="kicker">Open-Source Game UI Reference</span>
+<h1>9-Slice Margin Calculator &amp; 52 px Zero-Center Floor</h1>
+<p>To prevent angular sci-fi bevels from warping, keep target control dimensions at or above <code>left + right + 1 px</code> horizontally and <code>top + bottom + 1 px</code> vertically.</p>
+<div class="box">
+  <h2>1. Interactive 16 px Border Resizer (96 × 64 SVG)</h2>
+  <div id="demo" class="hud" style="width:100%">96 × 64 Practice HUD</div>
+  <p style="margin:14px 0 0"><label>Width: <input type="range" min="35" max="100" value="100" oninput="document.getElementById('demo').style.width=this.value+'%'"></label> · <a href="practice-frame.svg" download>Download practice-frame.svg</a></p>
+</div>
+<div class="box">
+  <h2>2. Custom PNG Slice Floor Calculator</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">
+    <label>PNG W <input id="w" type="number" value="390"></label>
+    <label>PNG H <input id="h" type="number" value="260"></label>
+    <label>Top <input id="t" type="number" value="23"></label>
+    <label>Right <input id="r" type="number" value="26"></label>
+    <label>Bottom <input id="b" type="number" value="31"></label>
+    <label>Left <input id="l" type="number" value="26"></label>
+  </div>
+  <p id="out" style="font-weight:700;margin:14px 0 0"></p>
+</div>
+<h2>3. Measured Engine References</h2>
+<table>
+  <thead><tr><th>Resource</th><th>Engine / Spec Scope</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://freeui.net/pack/sci-fi-hud-01/">measured 9-slice sci-fi HUD margins</a></td><td>390×260 large plate (52×54 px zero-center floor) &amp; 12 layered PNG specs</td></tr>
+    <tr><td><a href="https://freeui.net/engine/godot/">Godot 4 nine-slice UI import guide</a></td><td>StyleBoxTexture vs NinePatchRect &amp; Nearest filter checklist</td></tr>
+    <tr><td><a href="https://freeui.net/engine/unity/">Unity uGUI Full Rect 9-slice setup</a></td><td>Fixing Tight mesh overrides in Sprite Editor</td></tr>
+    <tr><td><a href="https://freeui.net/guides/sliced-frame/">interactive 96x64 nine-slice HUD practice SVG</a></td><td>Browser border-image &amp; Godot 2x SVG import scale notes</td></tr>
+    <tr><td><a href="https://freeui.net/custom-ui/">CozyUI screenshot-to-layered-UI pipeline</a></td><td>Turn flat UI mockups into separated engine-ready layers</td></tr>
+  </tbody>
+</table>
+<script>
+function calc(){
+  const [w,h,t,r,b,l]=['w','h','t','r','b','l'].map(k=>Number(document.getElementById(k).value)||0);
+  const fw=l+r, fh=t+b;
+  document.getElementById('out').textContent=`Fixed border sum: ${fw} × ${fh} px | Minimum 1px-center size: ${fw+1} × ${fh+1} px | Native center: ${w-fw} × ${h-fh} px`;
+}
+document.querySelectorAll('input[type=number]').forEach(el=>el.addEventListener('input',calc));calc();
+</script>
+</main></body></html>
